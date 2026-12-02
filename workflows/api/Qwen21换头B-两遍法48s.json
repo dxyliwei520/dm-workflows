@@ -1,0 +1,356 @@
+{
+ "1": {
+  "class_type": "CheckpointLoaderSimple",
+  "inputs": {
+   "ckpt_name": "sam3.1_multiplex_fp16.safetensors"
+  }
+ },
+ "2": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "qwen21_mecha_source_00001_.png"
+  }
+ },
+ "3": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "qwen21_dog_head_ref_00001_.png"
+  }
+ },
+ "4": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "1",
+    1
+   ],
+   "text": "robot head"
+  }
+ },
+ "5": {
+  "class_type": "SAM3_Detect",
+  "inputs": {
+   "model": [
+    "1",
+    0
+   ],
+   "image": [
+    "2",
+    0
+   ],
+   "conditioning": [
+    "4",
+    0
+   ],
+   "threshold": 0.5,
+   "refine_iterations": 2,
+   "individual_masks": true
+  }
+ },
+ "6": {
+  "class_type": "GrowMaskWithBlur",
+  "inputs": {
+   "mask": [
+    "5",
+    0
+   ],
+   "expand": 20,
+   "incremental_expandrate": 0.0,
+   "tapered_corners": true,
+   "flip_input": false,
+   "blur_radius": 8.0,
+   "lerp_alpha": 1.0,
+   "decay_factor": 1.0
+  }
+ },
+ "7": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "8": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+   "type": "qwen_image",
+   "device": "default"
+  }
+ },
+ "9": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+  }
+ },
+ "10": {
+  "class_type": "TextEncodeQwenImage21",
+  "inputs": {
+   "clip": [
+    "8",
+    0
+   ],
+   "prompt": "Remove the robot's head completely. Fill that area with the plain dark studio background matching the surrounding hangar air, seamless and empty, no object, no robot part.",
+   "negative_prompt": "robot, head, helmet, object, metal, texture, text, watermark, blurry",
+   "vae": [
+    "9",
+    0
+   ],
+   "resolution": 1024,
+   "images": {
+    "image_1": [
+     "2",
+     0
+    ]
+   }
+  }
+ },
+ "11": {
+  "class_type": "VAEEncode",
+  "inputs": {
+   "pixels": [
+    "2",
+    0
+   ],
+   "vae": [
+    "9",
+    0
+   ]
+  }
+ },
+ "12": {
+  "class_type": "SetLatentNoiseMask",
+  "inputs": {
+   "samples": [
+    "11",
+    0
+   ],
+   "mask": [
+    "6",
+    0
+   ]
+  }
+ },
+ "13": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "7",
+    0
+   ],
+   "seed": 1234,
+   "steps": 25,
+   "cfg": 3.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "positive": [
+    "10",
+    0
+   ],
+   "negative": [
+    "10",
+    1
+   ],
+   "latent_image": [
+    "12",
+    0
+   ],
+   "denoise": 1.0
+  }
+ },
+ "14": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "13",
+    0
+   ],
+   "vae": [
+    "9",
+    0
+   ]
+  }
+ },
+ "15": {
+  "class_type": "ImageCompositeMasked",
+  "inputs": {
+   "destination": [
+    "2",
+    0
+   ],
+   "source": [
+    "14",
+    0
+   ],
+   "x": 0,
+   "y": 0,
+   "resize_source": false,
+   "mask": [
+    "6",
+    0
+   ]
+  }
+ },
+ "16": {
+  "class_type": "TextEncodeQwenImage21",
+  "inputs": {
+   "clip": [
+    "8",
+    0
+   ],
+   "prompt": "This area is now empty background. Place the mechanical robotic dog head from reference image 2 into it: metal ears, long muzzle, glowing eyes, same scale and three-quarter orientation as a mecha head, resting on the neck collar, lit by the same dark industrial rim light. Keep the torso, arms, legs and background unchanged.",
+   "negative_prompt": "different body, changed background, extra robot, deformed, blurry, text, watermark",
+   "vae": [
+    "9",
+    0
+   ],
+   "resolution": 1024,
+   "images": {
+    "image_1": [
+     "15",
+     0
+    ],
+    "image_2": [
+     "3",
+     0
+    ]
+   }
+  }
+ },
+ "17": {
+  "class_type": "VAEEncode",
+  "inputs": {
+   "pixels": [
+    "15",
+    0
+   ],
+   "vae": [
+    "9",
+    0
+   ]
+  }
+ },
+ "18": {
+  "class_type": "SetLatentNoiseMask",
+  "inputs": {
+   "samples": [
+    "17",
+    0
+   ],
+   "mask": [
+    "6",
+    0
+   ]
+  }
+ },
+ "19": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "7",
+    0
+   ],
+   "seed": 1234,
+   "steps": 25,
+   "cfg": 3.0,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "positive": [
+    "16",
+    0
+   ],
+   "negative": [
+    "16",
+    1
+   ],
+   "latent_image": [
+    "18",
+    0
+   ],
+   "denoise": 1.0
+  }
+ },
+ "20": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "19",
+    0
+   ],
+   "vae": [
+    "9",
+    0
+   ]
+  }
+ },
+ "21": {
+  "class_type": "ImageCompositeMasked",
+  "inputs": {
+   "destination": [
+    "15",
+    0
+   ],
+   "source": [
+    "20",
+    0
+   ],
+   "x": 0,
+   "y": 0,
+   "resize_source": false,
+   "mask": [
+    "6",
+    0
+   ]
+  }
+ },
+ "22": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "15",
+    0
+   ],
+   "filename_prefix": "erased_two_pass"
+  }
+ },
+ "23": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "20",
+    0
+   ],
+   "filename_prefix": "insertraw_two_pass"
+  }
+ },
+ "24": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "21",
+    0
+   ],
+   "filename_prefix": "final_two_pass"
+  }
+ },
+ "25": {
+  "class_type": "MaskToImage",
+  "inputs": {
+   "mask": [
+    "6",
+    0
+   ]
+  }
+ },
+ "26": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "25",
+    0
+   ],
+   "filename_prefix": "mask_two_pass"
+  }
+ }
+}

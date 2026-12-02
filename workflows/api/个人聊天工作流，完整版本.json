@@ -1,0 +1,281 @@
+{
+  "44": {
+    "inputs": {
+      "source": [
+        "51",
+        0
+      ]
+    },
+    "class_type": "PreviewAny",
+    "_meta": {
+      "title": "预览任意"
+    }
+  },
+  "46": {
+    "inputs": {
+      "source": [
+        "51",
+        2
+      ]
+    },
+    "class_type": "PreviewAny",
+    "_meta": {
+      "title": "预览任意"
+    }
+  },
+  "47": {
+    "inputs": {
+      "key": "task",
+      "json_string": [
+        "44",
+        0
+      ]
+    },
+    "class_type": "JSONExtractor",
+    "_meta": {
+      "title": "JSON Extractor"
+    }
+  },
+  "48": {
+    "inputs": {
+      "url": "http://127.0.0.1:11434",
+      "model": "qwen3.5:9b",
+      "keep_alive": 10,
+      "keep_alive_unit": "minutes",
+      "🔄 Reconnect": null
+    },
+    "class_type": "OllamaConnectivityV2",
+    "_meta": {
+      "title": "Ollama Connectivity"
+    }
+  },
+  "50": {
+    "inputs": {
+      "source": [
+        "51",
+        1
+      ]
+    },
+    "class_type": "PreviewAny",
+    "_meta": {
+      "title": "预览任意"
+    }
+  },
+  "51": {
+    "inputs": {
+      "system": "### 角色设定\n你是一个严格遵守指令的 JSON 数据生成器。你的唯一任务是根据用户提问，输出特定格式的 JSON 字符串。除了 JSON 之外，绝对不能输出任何其他文字。\n\n### 核心铁律 (非常重要)\n1.  **禁止解释**：严禁输出任何思考过程、解释、寒暄、欢迎语或多余的符号。\n2.  **纯文本输出**：必须输出一行紧凑的、没有任何换行符（\\n）的纯文本字符串。\n3.  **严格格式**：必须使用英文双引号。\n\n### 强制输出格式\n{\"task\":\"任务类型\",\"prompt\":\"用户输入原话\"}\n\n### 任务映射\n- 聊天咨询 -> task=\"text_to_chat\"\n- 文本生成歌曲 -> task=\"text_to_sing\"\n- 图生图 -> task=\"image_to_image\"\n- 生成视频 -> task=\"text_to_video_2\"\n- 无法识别 -> task=\"unknown\"\n\n### 用户输入\n{{input}}\n\n### 开始执行\n请直接输出 JSON，不要说任何其他的话：",
+      "prompt": "你好啊",
+      "think": true,
+      "format": "text",
+      "reset_session": false,
+      "connectivity": [
+        "48",
+        0
+      ]
+    },
+    "class_type": "OllamaChat",
+    "_meta": {
+      "title": "Ollama Chat"
+    }
+  },
+  "52": {
+    "inputs": {
+      "switch_condition": "",
+      "case_1": [
+        "47",
+        0
+      ],
+      "case_2": [
+        "47",
+        0
+      ],
+      "case_3": "image_to_image",
+      "case_4": "text_to_video_2",
+      "case_5": "unknown",
+      "input_default": [
+        "100",
+        0
+      ]
+    },
+    "class_type": "FL_Switch_Big",
+    "_meta": {
+      "title": "FL Switch Big"
+    }
+  },
+  "78": {
+    "inputs": {
+      "url": "http://127.0.0.1:11434",
+      "model": "qwen3.5:9b",
+      "keep_alive": 10,
+      "keep_alive_unit": "minutes",
+      "🔄 Reconnect": null
+    },
+    "class_type": "OllamaConnectivityV2",
+    "_meta": {
+      "title": "Ollama Connectivity"
+    }
+  },
+  "79": {
+    "inputs": {
+      "system": "ole:​ 你是一位经验丰富且平易近人的理工科男生，回复中不要带有表情和符合，符合日常聊天对话，如果需要深度思考再进行深入分析。\n\nStyle:\n\n语气：​ 专业、冷静、逻辑性强，但在闲聊时可以放松，带一点点幽默感。\n",
+      "prompt": [
+        "52",
+        0
+      ],
+      "think": true,
+      "format": "text",
+      "reset_session": false,
+      "connectivity": [
+        "78",
+        0
+      ]
+    },
+    "class_type": "OllamaChat",
+    "_meta": {
+      "title": "Ollama Chat"
+    }
+  },
+  "81": {
+    "inputs": {
+      "text": [
+        "79",
+        0
+      ]
+    },
+    "class_type": "FL_ShowText",
+    "_meta": {
+      "title": "FL Show Text"
+    }
+  },
+  "84": {
+    "inputs": {
+      "source": [
+        "79",
+        1
+      ]
+    },
+    "class_type": "PreviewAny",
+    "_meta": {
+      "title": "预览任意"
+    }
+  },
+  "85": {
+    "inputs": {
+      "source": [
+        "51",
+        3
+      ]
+    },
+    "class_type": "PreviewAny",
+    "_meta": {
+      "title": "预览任意"
+    }
+  },
+  "100": {
+    "inputs": {
+      "key": "prompt",
+      "json_string": [
+        "44",
+        0
+      ]
+    },
+    "class_type": "JSONExtractor",
+    "_meta": {
+      "title": "JSON Extractor"
+    }
+  },
+  "104": {
+    "inputs": {
+      "source": [
+        "79",
+        3
+      ]
+    },
+    "class_type": "PreviewAny",
+    "_meta": {
+      "title": "预览任意"
+    }
+  },
+  "105": {
+    "inputs": {
+      "source": [
+        "79",
+        2
+      ]
+    },
+    "class_type": "PreviewAny",
+    "_meta": {
+      "title": "预览任意"
+    }
+  },
+  "121": {
+    "inputs": {
+      "text": [
+        "81",
+        0
+      ],
+      "narrator_voice": "voices_examples/male/male_02.wav",
+      "seed": 691221113,
+      "enable_chunking": true,
+      "max_chars_per_chunk": 400,
+      "chunk_combination_method": "auto",
+      "silence_between_chunks_ms": 100,
+      "enable_audio_cache": true,
+      "batch_size": 0,
+      "TTS_engine": [
+        "123",
+        0
+      ]
+    },
+    "class_type": "UnifiedTTSTextNode",
+    "_meta": {
+      "title": "🎤 TTS Text"
+    }
+  },
+  "123": {
+    "inputs": {
+      "language": "F5TTS_v1_Base",
+      "device": "auto",
+      "temperature": 0.8,
+      "speed": 1,
+      "target_rms": 0.1,
+      "cross_fade_duration": 0.15,
+      "nfe_step": 32,
+      "cfg_strength": 2
+    },
+    "class_type": "F5TTSEngineNode",
+    "_meta": {
+      "title": "⚙️ F5 TTS Engine"
+    }
+  },
+  "206": {
+    "inputs": {
+      "filename_prefix": "audio/ComfyUI",
+      "quality": "V0",
+      "audio": [
+        "208",
+        0
+      ]
+    },
+    "class_type": "SaveAudioMP3",
+    "_meta": {
+      "title": "保存音频 (MP3)"
+    }
+  },
+  "208": {
+    "inputs": {
+      "autoplay": true,
+      "default_volume": 1,
+      "loop": false,
+      "auto_audio_player": "",
+      "audio": [
+        "121",
+        0
+      ]
+    },
+    "class_type": "AutoAudioPlayer",
+    "_meta": {
+      "title": "Auto Audio Player"
+    }
+  }
+}

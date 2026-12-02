@@ -1,0 +1,14 @@
+# 大文件与临时文件
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.mp4
+*.mov
+*.webm
+
+# 输出/缓存
+output/
+input/
+*.log

@@ -1,0 +1,53 @@
+{
+  "1": {
+    "inputs": {
+      "audio": "MiniMax_H3_00215_.mp4"
+    },
+    "class_type": "LoadAudio",
+    "_meta": {
+      "title": "加载音频"
+    }
+  },
+  "2": {
+    "inputs": {
+      "autoplay": true,
+      "default_volume": 1,
+      "loop": false,
+      "auto_audio_player": "",
+      "audio": [
+        "1",
+        0
+      ]
+    },
+    "class_type": "AutoAudioPlayer",
+    "_meta": {
+      "title": "Auto Audio Player"
+    }
+  },
+  "3": {
+    "inputs": {
+      "model_size": "base",
+      "language": "auto",
+      "audio": [
+        "2",
+        0
+      ]
+    },
+    "class_type": "WhisperSTT",
+    "_meta": {
+      "title": "Whisper STT 👂"
+    }
+  },
+  "4": {
+    "inputs": {
+      "text": [
+        "3",
+        0
+      ]
+    },
+    "class_type": "FL_ShowText",
+    "_meta": {
+      "title": "FL Show Text"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "1": {
+    "inputs": {
+      "system": "根据图片输入进行提示词反推，输出中不要带有任何表情和符合。",
+      "prompt": "Input prompts based on image inputs to deduce the prompt",
+      "think": true,
+      "format": "text",
+      "reset_session": false,
+      "connectivity": [
+        "2",
+        0
+      ],
+      "images": [
+        "11",
+        0
+      ]
+    },
+    "class_type": "OllamaChat",
+    "_meta": {
+      "title": "Ollama Chat"
+    }
+  },
+  "2": {
+    "inputs": {
+      "url": "http://127.0.0.1:11434",
+      "model": "qwen3.5:9b",
+      "keep_alive": 5,
+      "keep_alive_unit": "minutes",
+      "🔄 Reconnect": null
+    },
+    "class_type": "OllamaConnectivityV2",
+    "_meta": {
+      "title": "Ollama Connectivity"
+    }
+  },
+  "6": {
+    "inputs": {
+      "text": [
+        "1",
+        0
+      ]
+    },
+    "class_type": "FL_ShowText",
+    "_meta": {
+      "title": "FL Show Text"
+    }
+  },
+  "11": {
+    "inputs": {
+      "image": "ComfyUI_00003_.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "加载图像"
+    }
+  }
+}

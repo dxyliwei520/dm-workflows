@@ -1,0 +1,58 @@
+{
+  "3": {
+    "inputs": {
+      "model_version": "Fun-CosyVoice3-0.5B",
+      "download_source": "ModelScope",
+      "device": "auto",
+      "force_redownload": false,
+      "force_reload": false
+    },
+    "class_type": "FL_CosyVoice3_ModelLoader",
+    "_meta": {
+      "title": "FL CosyVoice3 Model Loader"
+    }
+  },
+  "7": {
+    "inputs": {
+      "audio": "个人专属配音.mp3"
+    },
+    "class_type": "LoadAudio",
+    "_meta": {
+      "title": "加载音频"
+    }
+  },
+  "9": {
+    "inputs": {
+      "filename_prefix": "audio/ComfyUI",
+      "quality": "V0",
+      "audio": [
+        "14",
+        0
+      ]
+    },
+    "class_type": "SaveAudioMP3",
+    "_meta": {
+      "title": "保存音频 (MP3)"
+    }
+  },
+  "14": {
+    "inputs": {
+      "text": "",
+      "speed": 1,
+      "seed": 14,
+      "text_frontend": true,
+      "model": [
+        "3",
+        0
+      ],
+      "reference_audio": [
+        "7",
+        0
+      ]
+    },
+    "class_type": "FL_CosyVoice3_ZeroShot",
+    "_meta": {
+      "title": "FL CosyVoice3 Zero-Shot Clone"
+    }
+  }
+}
