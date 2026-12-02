@@ -3,7 +3,7 @@
 自用的 ComfyUI 工作流备份仓库，换机/重装后直接导入即可。
 
 > 环境：ComfyUI 0.46.0+ / Python 3.13 / PyTorch 2.14 + CUDA 13 / 前端 1.59.6
-> 共 **88 个**工作流，7.5 MB
+> 共 **89 个**工作流，7.6 MB
 
 ## 目录结构
 
@@ -12,7 +12,7 @@ workflows/
 ├── main/     51 个  主力工作流（LTX2.5 / MiniMax H3 / FLUX / SAM / 微软3D / xai 系列）
 ├── qwen21/    5 个  Qwen2.1 换头换腿（A/B/C/D 方案 + 换腿）
 ├── api/      29 个  API 版工作流（xai 系列 / MiniMax 模板 / Qwen 换头）
-└── *.json     3 个  LTX2.3 图生视频、Qwen2.1 图像编辑、Qwen2.1 背景移除
+└── *.json     4 个  LTX2.3 图生视频、Qwen2.1 图像编辑/背景移除、MiniMax H3 (MMH3 fast)
 ```
 
 ## 常用工作流
@@ -26,6 +26,7 @@ workflows/
 | `main/MINImax H3 加速版.json` | MiniMax H3 加速版 |
 | `main/视频超分辨率.json` | 视频超分 |
 | `api/xai动作迁移API.json` | 动作迁移（API 版） |
+| `MMH3 falst.json` | MiniMax H3 8 步加速版（FastH3 int8） |
 
 ## 使用方法
 
